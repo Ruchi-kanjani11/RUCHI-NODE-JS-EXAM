@@ -8,7 +8,7 @@ const UserController = {
 
             req.body.password = await bcrypt.hash(req.body.password, 10)
 
-            const user = await User.create(req.body);
+            const user = await User.insertOne(req.body);
 
             return res.status(200).json({ message: "User Registered Succesfully", user });
 
